@@ -2,6 +2,12 @@
 
 Run these in order. Merging into `main` deploys production. Paste credentials only at the terminal prompts, never into a file, a chat, or GitHub.
 
+## 0. SEO check before every deploy
+
+Run `npm run seo:check` from this folder. It fails if a public page is missing a title, description, canonical, or H1, if two live pages share a title or canonical, if the sitemap and canonicals disagree, if the market hreflang cluster is incomplete or not reciprocal, or if `robots.txt` lists anything other than `sitemap.xml`.
+
+`feed.xml` is the insights RSS feed. Do not add it as a second Sitemap line. Google Search Console rejects it and reports a sitemap error.
+
 ## 1. Fix form delivery (blocks everything else)
 
 Production forms return 502. Vercel logs show `GMAIL_APP_PASSWORD wrong_length (length 13)`, and neither backup channel is set.
