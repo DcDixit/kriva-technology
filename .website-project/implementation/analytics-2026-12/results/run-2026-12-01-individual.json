@@ -1,0 +1,229 @@
+{
+ "runAt": "2026-12-01T11:10:16.417Z",
+ "repoHead": "8b656ca",
+ "variants": {
+  "BASE": {
+   "steps": [],
+   "checks": [
+    {
+     "label": "consent regression (25 checks)",
+     "ok": true,
+     "summary": "25/25 consent runtime checks pass",
+     "fails": []
+    },
+    {
+     "label": "generator keeps the block (_qa_consent_chrome)",
+     "ok": true,
+     "summary": "PASS consent chrome regression",
+     "fails": []
+    }
+   ],
+   "ok": true
+  },
+  "D1": {
+   "steps": [
+    {
+     "label": "apply d1-vercel-web-analytics.cjs --reject=respect",
+     "ok": true,
+     "summary": "reject=respect",
+     "fails": []
+    }
+   ],
+   "checks": [
+    {
+     "label": "consent regression (25 checks)",
+     "ok": true,
+     "summary": "25/25 consent runtime checks pass",
+     "fails": []
+    },
+    {
+     "label": "generator keeps the block (_qa_consent_chrome)",
+     "ok": true,
+     "summary": "PASS consent chrome regression",
+     "fails": []
+    },
+    {
+     "label": "tests/test-d1.cjs --reject=respect",
+     "ok": true,
+     "summary": "11/11 D1- checks pass",
+     "fails": []
+    }
+   ],
+   "ok": true
+  },
+  "D2": {
+   "steps": [
+    {
+     "label": "apply d2-late-accept-attribution.cjs --scope=undecided",
+     "ok": true,
+     "summary": "scope=undecided",
+     "fails": []
+    }
+   ],
+   "checks": [
+    {
+     "label": "consent regression (25 checks)",
+     "ok": true,
+     "summary": "25/25 consent runtime checks pass",
+     "fails": []
+    },
+    {
+     "label": "generator keeps the block (_qa_consent_chrome)",
+     "ok": true,
+     "summary": "PASS consent chrome regression",
+     "fails": []
+    },
+    {
+     "label": "tests/test-d2.cjs --scope=undecided",
+     "ok": true,
+     "summary": "17/17 D2- checks pass",
+     "fails": []
+    }
+   ],
+   "ok": true
+  },
+  "D3": {
+   "steps": [
+    {
+     "label": "apply d3-gpc-notice.cjs ",
+     "ok": true,
+     "summary": "1 file(s) written",
+     "fails": []
+    }
+   ],
+   "checks": [
+    {
+     "label": "consent regression (25 checks)",
+     "ok": true,
+     "summary": "25/25 consent runtime checks pass",
+     "fails": []
+    },
+    {
+     "label": "generator keeps the block (_qa_consent_chrome)",
+     "ok": true,
+     "summary": "PASS consent chrome regression",
+     "fails": []
+    },
+    {
+     "label": "tests/test-d3.cjs ",
+     "ok": true,
+     "summary": "6/6 D3- checks pass",
+     "fails": []
+    }
+   ],
+   "ok": true
+  },
+  "D4": {
+   "steps": [
+    {
+     "label": "apply d2-late-accept-attribution.cjs --scope=all",
+     "ok": true,
+     "summary": "scope=all",
+     "fails": []
+    },
+    {
+     "label": "apply d4-inquiry-source.cjs ",
+     "ok": true,
+     "summary": "2 file(s) written",
+     "fails": []
+    }
+   ],
+   "checks": [
+    {
+     "label": "consent regression (25 checks)",
+     "ok": true,
+     "summary": "25/25 consent runtime checks pass",
+     "fails": []
+    },
+    {
+     "label": "generator keeps the block (_qa_consent_chrome)",
+     "ok": true,
+     "summary": "PASS consent chrome regression",
+     "fails": []
+    },
+    {
+     "label": "tests/test-d2.cjs --scope=all",
+     "ok": true,
+     "summary": "17/17 D2- checks pass",
+     "fails": []
+    },
+    {
+     "label": "tests/test-d4.cjs ",
+     "ok": true,
+     "summary": "14/14 D4- checks pass",
+     "fails": []
+    }
+   ],
+   "ok": true
+  },
+  "ALL": {
+   "steps": [
+    {
+     "label": "apply d1-vercel-web-analytics.cjs --reject=respect",
+     "ok": true,
+     "summary": "reject=respect",
+     "fails": []
+    },
+    {
+     "label": "apply d2-late-accept-attribution.cjs --scope=all",
+     "ok": true,
+     "summary": "scope=all",
+     "fails": []
+    },
+    {
+     "label": "apply d3-gpc-notice.cjs ",
+     "ok": true,
+     "summary": "1 file(s) written",
+     "fails": []
+    },
+    {
+     "label": "apply d4-inquiry-source.cjs ",
+     "ok": true,
+     "summary": "2 file(s) written",
+     "fails": []
+    }
+   ],
+   "checks": [
+    {
+     "label": "consent regression (25 checks)",
+     "ok": true,
+     "summary": "25/25 consent runtime checks pass",
+     "fails": []
+    },
+    {
+     "label": "generator keeps the block (_qa_consent_chrome)",
+     "ok": true,
+     "summary": "PASS consent chrome regression",
+     "fails": []
+    },
+    {
+     "label": "tests/test-d1.cjs ",
+     "ok": false,
+     "summary": "10/11 D1- checks pass",
+     "fails": [
+      "FAIL D1-03 the block sets no cookie and writes no storage :: {\"cookie\":\"\",\"ls\":[],\"ss\":[\"kriva_entry\"]}"
+     ]
+    },
+    {
+     "label": "tests/test-d2.cjs --scope=all",
+     "ok": true,
+     "summary": "17/17 D2- checks pass",
+     "fails": []
+    },
+    {
+     "label": "tests/test-d3.cjs ",
+     "ok": true,
+     "summary": "6/6 D3- checks pass",
+     "fails": []
+    },
+    {
+     "label": "tests/test-d4.cjs ",
+     "ok": true,
+     "summary": "14/14 D4- checks pass",
+     "fails": []
+    }
+   ],
+   "ok": false
+  }
+ }
+}

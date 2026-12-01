@@ -1,0 +1,20 @@
+diff -ruN --strip-trailing-cr -x node_modules base/shared/consent.js d3/shared/consent.js
+--- base/shared/consent.js	2026-11-28 21:14:40.667689900 +0530
++++ d3/shared/consent.js	2026-12-01 17:46:02.558314500 +0530
+@@ -18,6 +18,7 @@
+   if (bot && !debug) window.__krivaNoTrack = true;
+ 
+   var opener = null;
++  var gpcNote = navigator.globalPrivacyControl === true ? ' Your browser sends a Global Privacy Control signal, so analytics stays off on this site even if you choose Accept.' : '';
+ 
+   function read() {
+     try { return localStorage.getItem(KEY); } catch (err) { return null; }
+@@ -109,7 +110,7 @@
+     el.setAttribute('role', 'dialog');
+     el.setAttribute('aria-labelledby', 'kriva-consent-title');
+     el.innerHTML =
+-      '<p id="kriva-consent-title">Analytics stays off until you choose. Accept allows Google Analytics and Clarity. Reject keeps them off. <a href="/privacy">Privacy</a></p>' +
++      '<p id="kriva-consent-title">Analytics stays off until you choose. Accept allows Google Analytics and Clarity. Reject keeps them off.' + gpcNote + ' <a href="/privacy">Privacy</a></p>' +
+       '<div class="kriva-consent-actions">' +
+       '<button type="button" data-consent="reject">Reject</button>' +
+       '<button type="button" data-consent="accept">Accept</button>' +

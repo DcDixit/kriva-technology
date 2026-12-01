@@ -1,0 +1,146 @@
+{
+ "gpc": [
+  {
+   "id": "G1",
+   "name": "GPC, no choice: banner with GPC sentence; GA4/Clarity/Vercel all off",
+   "pass": true
+  },
+  {
+   "id": "G2",
+   "name": "GPC, 3 more pages without a choice: still nothing loads, banner + sentence each page",
+   "pass": true
+  },
+  {
+   "id": "G3",
+   "name": "GPC + Accept + navigation: banner closed, nothing loads, no cookies, Vercel dropped",
+   "pass": true
+  },
+  {
+   "id": "G4",
+   "name": "GPC + Cookie settings reopened: sentence present, Accept marked",
+   "pass": true
+  },
+  {
+   "id": "G5",
+   "name": "GPC: switch to Reject via Cookie settings: stored reject, nothing loads, no reload loop, no errors",
+   "pass": true
+  },
+  {
+   "id": "G6",
+   "name": "GPC: Accept made in another tab: this tab still loads nothing",
+   "pass": true
+  },
+  {
+   "id": "G7",
+   "name": "GPC + late Accept: GA4 never loads, so the D2 entry is never sent to Google (entry stays tab-local)",
+   "pass": true
+  }
+ ],
+ "utm": [
+  {
+   "id": "U1",
+   "name": "normal: /?utm_source=linkedin&utm_medium=social&utm_campaign=q4-launch -> /?utm_source=linkedin&utm_medium=social&utm_campaign=q4-launch",
+   "pass": true
+  },
+  {
+   "id": "U2",
+   "name": "exactly 60 chars kept: /?utm_campaign=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa -> /?utm_campaign=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "pass": true
+  },
+  {
+   "id": "U3",
+   "name": "61 chars dropped: /?utm_campaign=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa -> /",
+   "pass": true
+  },
+  {
+   "id": "U4",
+   "name": "email plain @ dropped: /?utm_source=jane@corp.com -> /",
+   "pass": true
+  },
+  {
+   "id": "U5",
+   "name": "email %40 dropped: /?utm_source=jane%40corp.com -> /",
+   "pass": true
+  },
+  {
+   "id": "U6",
+   "name": "email %2540 (double-encoded) dropped: /?utm_source=jane%2540corp.com -> /",
+   "pass": true
+  },
+  {
+   "id": "U7",
+   "name": "phone 6+ digits dropped: /?utm_campaign=tel-447700900123 -> /",
+   "pass": true
+  },
+  {
+   "id": "U8",
+   "name": "phone with separators (+44-7700-900-123) : /?utm_campaign=%2B44-7700-900-123 -> /?utm_campaign=%2B44-7700-900-123",
+   "pass": true
+  },
+  {
+   "id": "U9",
+   "name": "5 digits kept (dates/years): /?utm_campaign=bf-2026&utm_medium=x12345 -> /?utm_campaign=bf-2026&utm_medium=x12345",
+   "pass": false,
+   "detail": {
+    "expect": "/?utm_medium=x12345&utm_campaign=bf-2026",
+    "got": "/?utm_campaign=bf-2026&utm_medium=x12345"
+   }
+  },
+  {
+   "id": "U10",
+   "name": "script tag dropped: /?utm_source=%3Cscript%3Ealert(1)%3C%2Fscript%3E -> /",
+   "pass": true
+  },
+  {
+   "id": "U11",
+   "name": "newline dropped: /?utm_source=a%0Ab -> /?utm_source=a%0Ab",
+   "pass": true
+  },
+  {
+   "id": "U12",
+   "name": "space as + kept: /?utm_campaign=spring+sale -> /?utm_campaign=spring+sale",
+   "pass": true
+  },
+  {
+   "id": "U13",
+   "name": "non-ASCII (%C3%A9) : /?utm_campaign=caf%C3%A9 -> /?utm_campaign=caf%C3%A9",
+   "pass": true
+  },
+  {
+   "id": "U14",
+   "name": "malformed % dropped: /?utm_campaign=%E0%A4%A -> /",
+   "pass": true
+  },
+  {
+   "id": "U15",
+   "name": "empty value dropped: /?utm_source= -> /",
+   "pass": true
+  },
+  {
+   "id": "U16",
+   "name": "duplicate param both kept?: /?utm_source=a&utm_source=b -> /?utm_source=a&utm_source=b",
+   "pass": true
+  },
+  {
+   "id": "U17",
+   "name": "case variant UTM_SOURCE dropped: /?UTM_SOURCE=x -> /",
+   "pass": true
+  },
+  {
+   "id": "U18",
+   "name": "utm_id / utm_term / utm_content dropped: /?utm_id=1&utm_term=k&utm_content=c -> /",
+   "pass": true
+  },
+  {
+   "id": "U19",
+   "name": "name-like text kept (known limit): /?utm_campaign=john-smith-referral -> /?utm_campaign=john-smith-referral",
+   "pass": true
+  },
+  {
+   "id": "U20",
+   "name": "long path truncated to 200: /ppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp -> /ppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp",
+   "pass": true
+  }
+ ],
+ "gpcEntryStored": "{\"r\":\"https://www.google.com/\",\"l\":\"/\"}"
+}
